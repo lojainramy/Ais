@@ -1,0 +1,324 @@
+/* Custom Properties for easy color management */
+:root {
+    --color-bg-dark: #0a0a0a; /* Ultra dark background */
+    --color-bg-medium: #1c1c1c; /* Slightly lighter for cards/sections */
+    --color-bg-alt: #121212; /* Alternative section background */
+    --color-text-light: #f0f0f0; /* Light text for dark background */
+    --color-text-dim: #b0b0b0; /* Dimmer text for details */
+    --color-text-accent: #00bcd4; /* Accent color (Cyan/Electric Blue for Tech feel) */
+    --color-primary-btn: #00bcd4; 
+    --color-secondary-btn: #333;
+    --color-border: #333;
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-dim);
+    line-height: 1.7;
+    transition: background-color 0.5s;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--color-text-light); 
+    margin-bottom: 15px;
+}
+h3 {
+    font-size: 2em;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-border);
+    margin-bottom: 40px;
+}
+h4 {
+    color: var(--color-text-accent);
+}
+
+a {
+    color: var(--color-text-accent);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+a:hover {
+    color: #4dd0e1; /* Lighter accent on hover */
+}
+
+/* --- Header & Navigation --- */
+header {
+    background: var(--color-bg-medium);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+}
+
+.logo {
+    font-size: 2em;
+    font-weight: 800;
+    color: var(--color-text-accent); 
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    color: var(--color-text-light);
+    font-weight: 500;
+    padding: 5px 0;
+}
+
+nav ul li a:hover {
+    color: var(--color-text-accent);
+    border-bottom: 2px solid var(--color-text-accent);
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 4px;
+    margin-top: 15px;
+    transition: background-color 0.3s, transform 0.3s;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.primary-btn {
+    background-color: var(--color-primary-btn);
+    color: var(--color-bg-dark); /* Dark text on bright button */
+}
+
+.primary-btn:hover {
+    background-color: #4dd0e1;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 188, 212, 0.4);
+}
+
+/* --- Section Styling --- */
+section {
+    padding: 100px 0;
+    text-align: center;
+}
+
+.dark-bg-alt {
+    background-color: var(--color-bg-alt);
+}
+
+/* Content Blocks for text-focused sections */
+.content-section {
+    text-align: left;
+}
+
+.text-block {
+    margin-bottom: 40px;
+    padding: 20px;
+    border-left: 4px solid var(--color-text-accent);
+    background-color: var(--color-bg-medium);
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    /* Using a gradient instead of an image */
+    background: linear-gradient(135deg, var(--color-bg-dark) 0%, #1a1a1a 100%);
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.hero-content h2 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    color: var(--color-text-light);
+}
+
+
+/* --- Technology Grid --- */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.tech-card {
+    background-color: var(--color-bg-medium);
+    padding: 30px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+    border: 1px solid var(--color-border);
+}
+.tech-card:hover {
+    background-color: #262626;
+}
+
+/* --- Reviews/Analysis List --- */
+.review-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.review-item {
+    background-color: var(--color-bg-alt);
+    padding: 30px;
+    border-top: 3px solid var(--color-text-accent);
+    border-radius: 4px;
+}
+
+.review-item .meta {
+    font-size: 0.85em;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* --- Maintenance Tips List --- */
+.tips-list ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 20px;
+}
+.tips-list li {
+    background-color: var(--color-bg-medium);
+    margin-bottom: 10px;
+    padding: 15px 20px;
+    border-radius: 4px;
+    position: relative;
+    padding-left: 30px;
+}
+.tips-list li:before {
+    content: '→';
+    position: absolute;
+    left: 10px;
+    color: var(--color-text-accent);
+    font-weight: 700;
+}
+
+/* --- Contact/Newsletter Section --- */
+.contact-section {
+    background-color: var(--color-bg-medium);
+    padding: 60px 0;
+}
+
+.newsletter-form {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0 20px;
+}
+
+.newsletter-form input {
+    padding: 12px;
+    width: 250px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background-color: #333;
+    color: var(--color-text-light);
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.newsletter-form input:focus {
+    border-color: var(--color-text-accent);
+    outline: none;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--color-bg-dark);
+    border-top: 1px solid var(--color-border);
+    padding: 30px 0;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+.footer-links a {
+    color: var(--color-text-dim);
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--color-text-accent);
+}
+
+.copyright {
+    margin-top: 15px;
+    color: #555;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 900px) {
+    .review-list {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    header .container {
+        flex-direction: column;
+    }
+    
+    nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul li {
+        margin: 5px 10px;
+    }
+
+    .hero-content h2 {
+        font-size: 2.5em;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .newsletter-form input {
+        width: 90%;
+    }
+}
